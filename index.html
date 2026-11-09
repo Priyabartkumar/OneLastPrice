@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>One LastPrice · WhatsApp Lead Qualifier Bot · Demo</title>
+  <meta name="description" content="Demo of the One LastPrice WhatsApp bot: leads below ₹1 Crore go to the Excel sheet and get matched to new listings; ₹1 Crore and above go straight to the broker." />
+  <meta property="og:title" content="One LastPrice · WhatsApp Lead Qualifier Bot" />
+  <meta property="og:description" content="See how the bot screens real-estate leads by budget and routes each one automatically." />
+  <meta property="og:image" content="/poster.jpg" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #0a1915, #11291f);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 48px 20px;
+    }
+    .tag {
+      font-size: 13px; font-weight: 700; letter-spacing: .06em;
+      color: #7cf0a8; border: 1px solid rgba(37,211,102,.6);
+      background: rgba(37,211,102,.12); padding: 6px 14px; border-radius: 999px;
+    }
+    h1 { font-size: clamp(28px, 5vw, 48px); margin: 18px 0 10px; text-align: center; }
+    p.sub { color: #8fa9a2; font-size: clamp(15px, 2vw, 19px); text-align: center; max-width: 720px; }
+    .player {
+      width: 100%; max-width: 1100px; margin: 32px 0;
+      border-radius: 16px; overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,.5); border: 1px solid #2c4d42;
+    }
+    video { width: 100%; display: block; background: #000; }
+    .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; width: 100%; max-width: 1100px; }
+    .card { background: #132d25; border-radius: 16px; padding: 24px; border: 1px solid #2c4d42; }
+    .card.green { border-color: #7cf0a8; }
+    .card.gold { border-color: #fde68a; }
+    .card h3 { font-size: 20px; margin-bottom: 8px; }
+    .card p { color: #c7d8d2; line-height: 1.5; }
+    footer { margin-top: 40px; color: #4f665e; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <span class="tag">PRODUCT DEMO</span>
+  <h1>One LastPrice · WhatsApp Lead Qualifier Bot</h1>
+  <p class="sub">Screens real-estate leads by budget and routes each one automatically.</p>
+
+  <div class="player">
+    <video src="/demo.mp4" poster="/poster.jpg" controls playsinline preload="metadata"></video>
+  </div>
+
+  <div class="rules">
+    <div class="card green">
+      <h3>Budget below ₹1 Crore</h3>
+      <p>Saved to the Excel lead sheet and recommended automatically whenever a property in their range is listed.</p>
+    </div>
+    <div class="card gold">
+      <h3>Budget ₹1 Crore and above</h3>
+      <p>Skips the queue. The One LastPrice broker is alerted instantly and brings the client matching Goa properties.</p>
+    </div>
+  </div>
+
+  <footer>Demo · One LastPrice</footer>
+</body>
+</html>

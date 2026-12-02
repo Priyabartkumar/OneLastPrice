@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>One LastPrice · WhatsApp Lead Qualifier Bot · Demo</title>
-  <meta name="description" content="Demo of the One LastPrice WhatsApp bot: leads below ₹1 Crore go to the Excel sheet and get matched to new listings; ₹1 Crore and above go straight to the broker." />
+  <meta name="description" content="Demo of the One LastPrice WhatsApp bot: it screens Instagram DMs for ₹1 Crore+ Goa property by budget, timeline and units, sends a virtual tour on a match, then routes serious buyers to the broker and logs the rest for later." />
   <meta property="og:title" content="One LastPrice · WhatsApp Lead Qualifier Bot" />
-  <meta property="og:description" content="See how the bot screens real-estate leads by budget and routes each one automatically." />
+  <meta property="og:description" content="200 DMs a post, 98% time-pass. The bot qualifies every lead on WhatsApp and sends only the serious buyers to the broker." />
   <meta property="og:image" content="/poster.jpg" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -18,7 +18,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 48px 20px;
+      padding: 48px 20px 64px;
     }
     .tag {
       font-size: 13px; font-weight: 700; letter-spacing: .06em;
@@ -26,41 +26,143 @@
       background: rgba(37,211,102,.12); padding: 6px 14px; border-radius: 999px;
     }
     h1 { font-size: clamp(28px, 5vw, 48px); margin: 18px 0 10px; text-align: center; }
-    p.sub { color: #8fa9a2; font-size: clamp(15px, 2vw, 19px); text-align: center; max-width: 720px; }
+    p.sub { color: #8fa9a2; font-size: clamp(15px, 2vw, 19px); text-align: center; max-width: 720px; line-height: 1.5; }
     .player {
-      width: 100%; max-width: 1100px; margin: 32px 0;
+      width: 100%; max-width: 1100px; margin: 32px 0 8px;
       border-radius: 16px; overflow: hidden;
       box-shadow: 0 20px 60px rgba(0,0,0,.5); border: 1px solid #2c4d42;
     }
     video { width: 100%; display: block; background: #000; }
-    .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; width: 100%; max-width: 1100px; }
+
+    section { width: 100%; max-width: 1100px; margin-top: 48px; }
+    .eyebrow {
+      font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+      color: #7cf0a8; display: block; margin-bottom: 10px;
+    }
+    h2 { font-size: clamp(21px, 3vw, 28px); margin-bottom: 14px; }
+    section > p.lead { color: #c7d8d2; line-height: 1.65; max-width: 780px; font-size: 16px; }
+
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-top: 24px; }
+    .stat { background: #132d25; border: 1px solid #2c4d42; border-radius: 14px; padding: 20px; }
+    .stat b { display: block; font-size: clamp(26px, 4vw, 34px); color: #7cf0a8; line-height: 1.1; }
+    .stat span { display: block; margin-top: 6px; color: #8fa9a2; font-size: 14px; line-height: 1.45; }
+
+    ol.steps { list-style: none; margin-top: 24px; display: grid; gap: 14px; }
+    ol.steps li {
+      background: #132d25; border: 1px solid #2c4d42; border-radius: 14px;
+      padding: 18px 20px 18px 62px; position: relative;
+    }
+    ol.steps li::before {
+      content: counter(step); counter-increment: step;
+      position: absolute; left: 18px; top: 17px;
+      width: 28px; height: 28px; border-radius: 50%;
+      background: rgba(37,211,102,.14); border: 1px solid rgba(124,240,168,.55);
+      color: #7cf0a8; font-size: 14px; font-weight: 700;
+      display: grid; place-items: center;
+    }
+    ol.steps { counter-reset: step; }
+    ol.steps h3 { font-size: 17px; margin-bottom: 5px; }
+    ol.steps p { color: #c7d8d2; line-height: 1.55; font-size: 15px; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .chip {
+      background: rgba(253,230,138,.1); border: 1px solid rgba(253,230,138,.45);
+      color: #fde68a; border-radius: 999px; padding: 8px 15px; font-size: 14px; font-weight: 600;
+    }
+    .note { color: #8fa9a2; font-size: 14px; line-height: 1.6; margin-top: 18px; max-width: 780px; }
+
+    .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 24px; }
     .card { background: #132d25; border-radius: 16px; padding: 24px; border: 1px solid #2c4d42; }
     .card.green { border-color: #7cf0a8; }
     .card.gold { border-color: #fde68a; }
     .card h3 { font-size: 20px; margin-bottom: 8px; }
-    .card p { color: #c7d8d2; line-height: 1.5; }
-    footer { margin-top: 40px; color: #4f665e; font-size: 13px; }
+    .card p { color: #c7d8d2; line-height: 1.55; }
+    .card p + p { margin-top: 10px; }
+    footer { margin-top: 56px; color: #4f665e; font-size: 13px; }
   </style>
 </head>
 <body>
   <span class="tag">PRODUCT DEMO</span>
   <h1>One LastPrice · WhatsApp Lead Qualifier Bot</h1>
-  <p class="sub">Screens real-estate leads by budget and routes each one automatically.</p>
+  <p class="sub">Screens every Instagram enquiry for ₹1 Crore+ Goa property on WhatsApp, sends a virtual tour on a match, and passes only the serious buyers to the broker.</p>
 
   <div class="player">
     <video src="/demo.mp4" poster="/poster.jpg" controls playsinline preload="metadata"></video>
   </div>
 
-  <div class="rules">
-    <div class="card green">
-      <h3>Budget below ₹1 Crore</h3>
-      <p>Saved to the Excel lead sheet and recommended automatically whenever a property in their range is listed.</p>
+  <section>
+    <span class="eyebrow">The problem</span>
+    <h2>200 DMs a post, answered by hand</h2>
+    <p class="lead">Every Instagram post for the brokerage's ₹1 Crore+ Goa properties brought in roughly 200 inbound DMs, and the owner replied to each one personally. Around 98% of them were time-pass — people with no budget, no timeline and no intention of buying. All of the brokerage's time and energy went into the conversations that were never going to close.</p>
+    <div class="stats">
+      <div class="stat"><b>~200</b><span>inbound DMs per Instagram post</span></div>
+      <div class="stat"><b>98%</b><span>time-pass enquiries with no real intent</span></div>
+      <div class="stat"><b>1</b><span>owner answering all of them manually</span></div>
     </div>
-    <div class="card gold">
-      <h3>Budget ₹1 Crore and above</h3>
-      <p>Skips the queue. The One LastPrice broker is alerted instantly and brings the client matching Goa properties.</p>
+  </section>
+
+  <section>
+    <span class="eyebrow">The solution</span>
+    <h2>How the bot works</h2>
+    <p class="lead">Instagram DMs are redirected to WhatsApp, where the bot does the screening that used to eat the owner's day.</p>
+    <ol class="steps">
+      <li>
+        <h3>Instagram DM redirects to WhatsApp</h3>
+        <p>Every enquiry lands in one place instead of the Instagram inbox, so no lead is answered by hand just to find out it was never serious.</p>
+      </li>
+      <li>
+        <h3>The bot qualifies the lead</h3>
+        <p>It asks the three questions that decide everything: budget band, timeline to buy, and number of units.</p>
+      </li>
+      <li>
+        <h3>On a match, it sends a virtual tour</h3>
+        <p>If the answers match a property in the system, the bot shares a virtual tour of it — generated with Higgsfield — right inside the chat.</p>
+      </li>
+      <li>
+        <h3>The conversation forks on its own</h3>
+        <p>Either the query is answered and the person leaves, or they start digging: asking about a specific location, rental income, possession, payment, loans, the builder. That digging is the signal.</p>
+      </li>
+      <li>
+        <h3>The bot reads the follow-up questions</h3>
+        <p>It analyses the type of questions asked and decides whether the interest is genuine — the questions a buyer asks reveal more than anything they claim about their budget.</p>
+      </li>
+      <li>
+        <h3>Genuine goes to the broker, the rest is logged</h3>
+        <p>Serious buyers are forwarded to the broker with their details and he takes over from there. Everyone else is stored, so nothing is thrown away.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <span class="eyebrow">Intent signals</span>
+    <h2>The questions that mark a real buyer</h2>
+    <p class="lead">A time-pass enquiry stops once the price is known. A serious one keeps going, and these are the follow-ups it goes to:</p>
+    <div class="chips">
+      <span class="chip">Property at a specific location</span>
+      <span class="chip">Rental income</span>
+      <span class="chip">Possession / completion date</span>
+      <span class="chip">Upfront money</span>
+      <span class="chip">Loan approval</span>
+      <span class="chip">The builder</span>
     </div>
-  </div>
+    <p class="note">These questions reflect genuine intent to purchase, so the bot uses them — not just the stated budget — to separate serious buyers from the rest.</p>
+  </section>
+
+  <section>
+    <span class="eyebrow">Routing</span>
+    <h2>Where each lead ends up</h2>
+    <div class="rules">
+      <div class="card gold">
+        <h3>Genuine buyer → the broker</h3>
+        <p>₹1 Crore and above, with a real timeline and the follow-up questions to back it up. The lead skips the queue: the One LastPrice broker is alerted instantly with the client's details and brings them matching Goa properties.</p>
+      </div>
+      <div class="card green">
+        <h3>Not yet genuine → the Excel sheet</h3>
+        <p>The customer's details and the exact queries they asked are saved to the lead sheet instead of being lost.</p>
+        <p>If they come back later, raise their budget or change their mind on any point, the brokerage already has the history — and they are recommended automatically whenever a property in their range is listed.</p>
+      </div>
+    </div>
+  </section>
 
   <footer>Demo · One LastPrice</footer>
 </body>
